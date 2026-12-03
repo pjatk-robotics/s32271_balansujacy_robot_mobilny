@@ -315,9 +315,9 @@ int getLAxisY()
     {
         if (ctl && ctl->isConnected() && ctl->isGamepad())
         {
-            int y = -ctl->axisY(); // minus = odwrócenie, góra to plus
+            int y = -ctl->axisY(); 
             if (abs(y) < 20)
-                return 0; // dead zone
+                return 0; 
             return y;
         }
     }
@@ -331,7 +331,7 @@ int getRAxisX()
         if (ctl && ctl->isConnected() && ctl->isGamepad())
         {
             int x = ctl->axisRX(); 
-            if (abs(x) < 30) // Lekko zwiększona martwa strefa (deadzone)
+            if (abs(x) < 30) 
                 return 0; 
             return x;
         }
@@ -350,4 +350,42 @@ int getLAxisX()
         }
     }
     return 0;
+}
+uint8_t getDPad()
+{
+    for (auto ctl : myControllers)
+    {
+        if (ctl && ctl->isConnected() && ctl->isGamepad())
+        {
+            return ctl->dpad();
+        }
+    }
+    return 0;
+}
+volatile float joystick_drive = 0.0f;
+volatile float joystick_turn = 0.0f;
+float current_joystick_drive = 0.0f;
+float current_joystick_turn = 0.0f;
+
+void update_joystick()
+{
+    int axisY = getLAxisY();
+    int axisX = getRAxisX();
+
+    float target_drive = (axisY / 512.0f) * 6.0f;
+    float target_turn = (axisX / 512.0f) * 1500.0f;
+
+    current_joystick_turn = (0.95f * current_joystick_turn) + (0.05f * target_turn);
+
+    if (fabs(target_drive) > fabs(current_joystick_drive))
+{
+    current_joystick_drive = (0.985f * current_joystick_drive) + (0.015f * target_drive);
+}
+else
+{
+    current_joystick_drive = (0.60f * current_joystick_drive) + (0.40f * target_drive);
+}
+
+    joystick_drive = current_joystick_drive;
+    joystick_turn = current_joystick_turn;
 }

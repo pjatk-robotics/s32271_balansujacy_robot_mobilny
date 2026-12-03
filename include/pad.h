@@ -16,4 +16,8 @@ int getRAxisY();
 int getLAxisX();
 int getRAxisX();
 int getControllerBattery();
+uint8_t getDPad();
+extern volatile float joystick_drive;
+extern volatile float joystick_turn;
+void update_joystick();
 #endif
