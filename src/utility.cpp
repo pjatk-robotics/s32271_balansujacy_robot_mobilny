@@ -21,8 +21,8 @@ void debug()
         Serial.printf("   PREDKOSC: cmd %5.2f | filtr %6.2f | calka %7.1f | wyj.PI(korekta kata) %5.2f || SKRET: %6.1f\n",
                       joystick_drive, filtered_speed, speed_error_integral, debug_speed_output, joystick_turn);
 
-        Serial.printf("   NOGI: %4.1f -> %4.0f deg || NASTAWY: Kp_kat=%.2f Kd_kat=%.2f Kp_pred=%.4f Ki_pred=%.4f\n\n",
-                      smooth_leg_angle, target_leg_angle, Kp_angle_safe, Kd_angle_safe, Kp_speed, Ki_speed);
+        Serial.printf("   NOGI: %4.1f -> %4.0f deg || NASTAWY: Kp_kat=%.1f Kd_kat=%.1f Kp_pred=%.3f Ki_pred=%.4f Kff=%.3f\n\n",
+                      smooth_leg_angle, target_leg_angle, Kp_angle_safe, Kd_angle_safe, Kp_speed, Ki_speed, Kff_lean);
     }
 }
 
@@ -69,6 +69,11 @@ void pid_adjust()
             else if (incomingChar == 't' || incomingChar == 'T')
             {
                 set_target_pitch_for_current_leg(val);
+            }
+            else if (incomingChar == 'f' || incomingChar == 'F')
+            {
+                Kff_lean = val;
+                Serial.printf("\n--> Kff_lean = %.3f\n", Kff_lean);
             }
         }
     }

@@ -7,5 +7,5 @@
 void mpu_setup();
 void mpu_calibrate();
 float mpu_get_pitch();
-
+float mpu_get_gyro_rate(); 
 #endif

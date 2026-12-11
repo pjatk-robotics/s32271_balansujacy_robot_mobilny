@@ -64,7 +64,7 @@ void mpu_calibrate()
 
     Serial.printf("Kalibracja zakonczona. Offset Gyro X: %.2f | Offset Pitch: %.2f\n", gyro_x_offset, pitch_offset);
 }
-
+static volatile float last_gyro_rate = 0.0f;
 float mpu_get_pitch()
 {
     Wire.beginTransmission(MPU_ADDR);
@@ -83,7 +83,7 @@ float mpu_get_pitch()
     
     float accel_pitch = atan2((float)ay, sqrt((float)ax * ax + (float)az * az)) * 180.0f / PI;
     float gyro_rate = (gx / 131.0f) - gyro_x_offset;
-
+    last_gyro_rate = gyro_rate;
     
     if (!angle_initialized)
     {
@@ -96,3 +96,8 @@ float mpu_get_pitch()
 
     return current_pitch - pitch_offset; 
 }
+
+
+float mpu_get_gyro_rate() { return last_gyro_rate; }
+
+

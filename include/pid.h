@@ -17,7 +17,10 @@ extern float filtered_speed;
 extern float speed_error_integral;
 void pid_init();
 extern float TARGET_PITCH;
-void pid_compute(float current_pitch, long stepsL, long stepsR, float joystick_cmd, float &outSpeedL, float &outSpeedR);
+
+extern float Kff_lean;
+void pid_compute(float current_pitch, float gyro_rate, long stepsL, long stepsR,
+                 float joystick_cmd, float &outSpeedL, float &outSpeedR);
 
 enum RobotState
 {
