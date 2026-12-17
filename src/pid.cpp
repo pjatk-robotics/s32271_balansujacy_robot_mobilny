@@ -3,11 +3,11 @@
 #include "steppers.h"
 #include "pad.h"
 
-float Kp_angle_safe = 800.0f;
-float Kd_angle_safe = 10.0f;
+float Kp_angle_safe = 450.0f;
+float Kd_angle_safe = 7.0f;
 
-float Kp_speed = 0.3f;
-float Ki_speed = 0.002f;
+float Kp_speed = 0.5f;
+float Ki_speed = 0.0001f;
 
 float speed_error_integral = 0.0f;
 
@@ -114,8 +114,8 @@ void pidTask(void *pvParameters)
                 pid_compute(pitch, gyro, stepsL, stepsR, joystick_drive, speedL, speedR);
                 speedL += joystick_turn;
                 speedR -= joystick_turn;
-                float right_trim = 0.85f;
-                speedR = speedR * right_trim;
+                // float right_trim = 0.7f;
+                // speedR = speedR * right_trim;
 
                 setMotorSpeed(speedL, speedR);
             }

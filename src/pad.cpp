@@ -372,7 +372,7 @@ void update_joystick()
     int axisY = getLAxisY();
     int axisX = getRAxisX();
 
-    float target_drive = (axisY / 512.0f) * 1.0f;
+    float target_drive = (axisY / 512.0f) * 2.50f;
     float target_turn = (axisX / 512.0f) * 1500.0f;
 
     current_joystick_turn = (0.95f * current_joystick_turn) + (0.05f * target_turn);

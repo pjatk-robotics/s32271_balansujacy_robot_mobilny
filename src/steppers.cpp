@@ -21,28 +21,31 @@ volatile long motor1_absolute_steps = 0;
 volatile long motor2_absolute_steps = 0;
 volatile int8_t motor1_dir_sign = 1;
 volatile int8_t motor2_dir_sign = 1;
+volatile bool step1_high = false;
+volatile bool step2_high = false;
 
 void IRAM_ATTR onStepTimer()
 {
     portENTER_CRITICAL_ISR(&stepMux);
     uint32_t now = micros();
 
+    if (step1_high) { digitalWrite(STEP1_PIN, LOW); step1_high = false; }
+    if (step2_high) { digitalWrite(STEP2_PIN, LOW); step2_high = false; }
+
     if (motor1_step_interval_us > 0 && (uint32_t)(now - motor1_last_step_us) >= motor1_step_interval_us)
     {
         digitalWrite(STEP1_PIN, HIGH);
+        step1_high = true;
         motor1_last_step_us = now;
-        motor1_absolute_steps += motor1_dir_sign; 
-        for (int i = 0; i < 30; i++) { __asm__ __volatile__("nop"); }
-        digitalWrite(STEP1_PIN, LOW);
+        motor1_absolute_steps += motor1_dir_sign;
     }
 
     if (motor2_step_interval_us > 0 && (uint32_t)(now - motor2_last_step_us) >= motor2_step_interval_us)
     {
         digitalWrite(STEP2_PIN, HIGH);
+        step2_high = true;
         motor2_last_step_us = now;
-        motor2_absolute_steps += motor2_dir_sign; 
-        for (int i = 0; i < 30; i++) { __asm__ __volatile__("nop"); }
-        digitalWrite(STEP2_PIN, LOW);
+        motor2_absolute_steps += motor2_dir_sign;
     }
     portEXIT_CRITICAL_ISR(&stepMux);
 }
